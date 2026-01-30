@@ -1,0 +1,21 @@
+version: "3.9"
+
+services:
+  jupyter:
+    build: .
+    container_name: tf-gpu-jupyter
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - TF_CPP_MIN_LOG_LEVEL=2
+      - JUPYTER_TOKEN=1234  # cambia el token si quieres más seguridad
+    ports:
+      - "8888:8888"
+    volumes:
+      - ./:/workspace
